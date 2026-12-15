@@ -1,5 +1,5 @@
 
-# 📚 Lecturas para Todos
+# Lecturas para Todos
 
 Aplicación web desarrollada para la gestión y consulta de información de una biblioteca, como parte de la Evaluación Final Transversal de la asignatura **Desarrollo Frontend II**.
 
