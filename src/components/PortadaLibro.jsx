@@ -1,10 +1,26 @@
 
 import { useState } from 'react'
 
+// Portadas alternativas para libros que no muestran imagen por ISBN
+const portadasAlternativas = {
+    '9788466344579':
+        `${import.meta.env.BASE_URL}portadas/el-nombre-del-viento.jpg`,
+
+    '9789684328037':
+        'https://covers.openlibrary.org/b/id/13769351-M.jpg?default=false',
+
+    '9788466361903':
+        'https://covers.openlibrary.org/b/id/8634250-M.jpg?default=false',
+
+    '9786075647289':
+        'https://covers.openlibrary.org/b/id/12330705-M.jpg?default=false',
+}
+
 function PortadaLibro({ isbn, titulo }) {
     const [sinPortada, setSinPortada] = useState(false)
 
     const urlPortada =
+        portadasAlternativas[isbn] ??
         `https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`
 
     return (
