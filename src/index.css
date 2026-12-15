@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crema: #F6F3E9;
+  --color-bosque: #314B39;
+  --color-oliva: #82936B;
+  --color-terracota: #C78C58;
+  --color-blanco: #FFFFFF;
+
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-crema text-bosque;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
