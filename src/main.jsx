@@ -26,7 +26,7 @@ async function iniciarAplicacion() {
     <StrictMode>
       <Provider store={store}>
         <ApolloProvider client={client}>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <App />
           </BrowserRouter>
         </ApolloProvider>
