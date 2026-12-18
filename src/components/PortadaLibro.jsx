@@ -1,10 +1,11 @@
 
 import { useState } from 'react'
 
+const baseUrl = document.getElementById('root')?.dataset.baseUrl || '/'
 // Portadas alternativas para libros que no muestran imagen por ISBN
 const portadasAlternativas = {
     '9788466344579':
-        `${import.meta.env.BASE_URL}portadas/el-nombre-del-viento.jpg`,
+        `${baseUrl}portadas/el-nombre-del-viento.jpg`,
 
     '9789684328037':
         'https://covers.openlibrary.org/b/id/13769351-M.jpg?default=false',

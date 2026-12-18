@@ -1,5 +1,5 @@
 
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router'
 import Navbar from './components/Navbar'
 import Inicio from './pages/Inicio'
 import Catalogo from './pages/Catalogo'
