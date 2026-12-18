@@ -1,4 +1,4 @@
-# Lecturas para Todos 📚
+# Lecturas para Todos
 
 Aplicación web desarrollada para la **Evaluación Final Transversal (EFT), Semana 9, de Desarrollo Frontend II (PFY2202)**.
 
