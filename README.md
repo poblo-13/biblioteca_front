@@ -1,210 +1,178 @@
-
 # Lecturas para Todos
 
-Aplicación web desarrollada para la gestión y consulta de información de una biblioteca, como parte de la Evaluación Final Transversal de la asignatura **Desarrollo Frontend II**.
+Aplicación web desarrollada para la **Evaluación Final Transversal (EFT), Semana 9, de Desarrollo Frontend II (PFY2202)**. Permite consultar los libros de una biblioteca, su disponibilidad, los usuarios registrados y el historial de préstamos.
 
-El proyecto permite consultar un catálogo de libros, revisar su disponibilidad, explorar los usuarios registrados y visualizar el historial de préstamos.
+La aplicación es una **SPA (Single Page Application)** creada con React. De acuerdo con el alcance del caso, **no requiere inicio de sesión y solo permite consultar información**: no incluye operaciones de creación, modificación ni eliminación de registros.
 
-## Objetivo del proyecto
+## Acceso al proyecto
 
-Desarrollar una aplicación SPA (Single Page Application) utilizando React, que integre navegación entre páginas, gestión del estado global, consumo de servicios REST y GraphQL y pruebas automatizadas.
-
-Para simular el backend se utiliza Mock Service Worker (MSW), permitiendo trabajar con datos de prueba sin depender de un servidor externo.
+- **Aplicación publicada:** https://poblo-13.github.io/biblioteca_front/
+- **Repositorio público:** https://github.com/poblo-13/biblioteca_front
 
 ## Funcionalidades
 
 ### Inicio
-- Presentación de la biblioteca.
-- Acceso a las principales secciones de la aplicación.
+
+- Presentación de la biblioteca y acceso a las secciones principales.
 
 ### Catálogo de libros
-- Visualización de títulos, autores, géneros, ISBN y portadas.
-- Filtrado de libros por género.
-- Límite máximo de diez libros por género.
-- Consulta de copias totales, prestadas y disponibles.
-- Identificación de usuarios con préstamos activos.
-- Gestión visual de portadas no disponibles.
+
+- Listado de libros con título, autor, ISBN, género y portada.
+- Filtrado por género literario, con un máximo de **10 libros por género**.
+- Visualización de copias totales, prestadas y disponibles.
+- Identificación de los usuarios que mantienen copias actualmente prestadas.
+- Portadas obtenidas desde Open Library, una portada local y una presentación alternativa si alguna imagen no está disponible.
 
 ### Usuarios
-- Visualización de los usuarios registrados.
-- Consulta de los libros solicitados en préstamo.
-- Información bibliográfica y fechas de devolución.
-- Identificación de préstamos activos y devueltos.
+
+- Listado de usuarios registrados.
+- Consulta de los libros solicitados en préstamo, con datos bibliográficos y fechas de préstamo y devolución.
+- Identificación del estado de los préstamos.
 
 ### Préstamos
-- Historial de préstamos de la biblioteca.
-- Información del libro y usuario responsable.
-- Fechas de préstamo y devolución.
+
+- Historial de préstamos asociado a usuarios y libros.
+- Fechas de préstamo y devolución, junto con el estado de cada registro.
 - Indicadores de préstamos totales, activos y devueltos.
 
 ## Tecnologías utilizadas
 
-| Tecnología | Utilización |
+| Tecnología | Uso en el proyecto |
 |---|---|
-| React | Construcción de la interfaz |
-| Vite | Entorno de desarrollo y compilación |
-| JavaScript | Lógica de la aplicación |
-| Tailwind CSS | Estilos y diseño responsive |
-| React Router | Navegación entre páginas |
-| Redux Toolkit | Gestión del estado global |
-| Apollo Client | Consumo de GraphQL |
-| GraphQL | Consulta de usuarios y préstamos |
-| REST API | Consulta del catálogo de libros |
-| MSW | Simulación de servicios REST y GraphQL |
-| Jest | Pruebas unitarias |
-| React Testing Library | Pruebas de componentes |
-| Vitest | Pruebas de integración con MSW |
-| Cypress | Pruebas End-to-End |
-| Oxlint | Análisis estático del código |
+| HTML, JavaScript y CSS | Estructura y lógica de la interfaz |
+| React + Vite | Componentes y entorno de desarrollo |
+| React Router | Navegación entre Inicio, Catálogo, Usuarios y Préstamos |
+| Redux Toolkit + React Redux | Estado global del filtro de géneros |
+| Tailwind CSS | Diseño y adaptación a distintas pantallas |
+| REST | Consulta del catálogo y la disponibilidad de libros |
+| GraphQL + Apollo Client | Consulta de usuarios y préstamos |
+| Mock Service Worker (MSW) | Simulación de los servicios REST y GraphQL |
+| Jest + React Testing Library | Pruebas unitarias y de componentes |
+| Vitest | Pruebas de integración de servicios simulados |
+| Cypress | Pruebas end-to-end (E2E) |
+| Istanbul + @cypress/code-coverage | Medición de cobertura durante las pruebas E2E |
+| Oxlint | Revisión estática del código |
 
-## Datos de prueba
+## Datos simulados
 
-La aplicación utiliza información simulada para representar el funcionamiento de una biblioteca.
+El backend utiliza información de prueba:
 
-- 24 libros registrados en el catálogo.
-- 4 géneros: Novela, Fantasía, Ciencia e Historia.
-- 6 usuarios registrados.
-- 7 préstamos: 5 activos y 2 devueltos.
+- **24 libros** distribuidos en cuatro géneros: Novela, Fantasía, Ciencia e Historia.
+- **6 usuarios** registrados.
+- **7 préstamos**, de los cuales 5 están activos y 2 devueltos.
 
-La vista general del catálogo muestra 23 libros debido al límite de diez títulos por género.
+Al seleccionar «Todos», el catálogo presenta **23 libros**, porque la categoría Novela contiene 11 registros y se aplica el límite de 10 libros por género.
 
-Las portadas se solicitan mediante ISBN al servicio Open Library, cuando se encuentran disponibles.
-
-## Estructura del proyecto
+## Arquitectura del proyecto
 
 ```text
 biblioteca_front/
+├── .github/workflows/        # Publicación automática en GitHub Pages
 ├── cypress/
-│   └── e2e/
+│   ├── e2e/                  # Pruebas E2E
+│   └── support/              # Recolección de cobertura Cypress
 ├── public/
-│   └── mockServiceWorker.js
+│   ├── portadas/             # Portada local
+│   └── mockServiceWorker.js  # Service Worker de MSW
 ├── src/
-│   ├── apollo/
-│   ├── assets/
-│   ├── components/
-│   ├── graphql/
-│   ├── mocks/
-│   ├── pages/
-│   ├── services/
-│   ├── store/
-│   ├── utils/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
+│   ├── apollo/               # Cliente Apollo
+│   ├── components/           # Componentes reutilizables
+│   ├── graphql/              # Consultas GraphQL
+│   ├── mocks/                # Datos, handlers y worker de MSW
+│   ├── pages/                # Inicio, Catálogo, Usuarios y Préstamos
+│   ├── services/             # Servicio REST
+│   ├── store/                # Estado global con Redux
+│   ├── utils/                # Funciones auxiliares
+│   ├── App.jsx               # Definición de las rutas
+│   └── main.jsx              # Proveedores e inicio de MSW
 ├── cypress.config.js
 ├── jest.config.cjs
 ├── vitest.config.js
 ├── vite.config.js
-└── package.json
+├── package.json
+└── README.md
 ```
 
-## Instalación y ejecución
+### Comunicación con el backend mock
 
-### Requisitos
+- **REST:** el catálogo solicita los libros y sus datos de disponibilidad mediante `GET /api/libros`.
+- **GraphQL:** Apollo Client consulta los usuarios y sus préstamos mediante la operación `ObtenerUsuarios`.
+- **MSW:** intercepta ambas peticiones y responde con datos simulados. El worker se inicia antes de renderizar React, tanto en desarrollo como en la demostración publicada.
 
-- Node.js compatible con Vite 8.
-- npm.
+No es necesario configurar una base de datos ni un servidor backend externo.
 
-El proyecto fue desarrollado y probado utilizando Node.js 24.
+## Instalación y ejecución local
+
+**Requisitos:** Node.js 24 y npm. El proyecto fue desarrollado y probado con Node.js 24.
 
 ### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/poblo-13/biblioteca_front.git
-```
-
-### 2. Acceder al proyecto
-
-```bash
 cd biblioteca_front
 ```
 
-### 3. Instalar las dependencias
+### 2. Instalar dependencias
 
 ```bash
-npm install
+npm ci
 ```
 
-### 4. Iniciar el servidor de desarrollo
+### 3. Iniciar la aplicación
 
 ```bash
 npm run dev
 ```
 
-Abrir en el navegador la dirección local indicada por Vite, normalmente:
+Abrir la dirección indicada por Vite, normalmente http://localhost:5173/.
 
-http://localhost:5173/
-
-## Compilación de producción
-
-Para generar la versión optimizada:
+### 4. Compilar y visualizar la versión de producción
 
 ```bash
 npm run build
-```
-
-Para visualizar la compilación:
-
-```bash
 npm run preview
 ```
 
-La vista previa se ejecuta normalmente en:
+La vista previa se abre normalmente en http://localhost:4173/.
 
-http://localhost:4173/
+### 5. Ejecutar el análisis estático
 
-MSW se encuentra configurado para funcionar también en la compilación de producción de esta demostración académica.
+```bash
+npm run lint
+```
 
-## Pruebas automatizadas
+## Pruebas automatizadas y cobertura
 
-El proyecto incorpora pruebas unitarias, de componentes, de integración y End-to-End.
+Los siguientes resultados corresponden a las ejecuciones realizadas durante el desarrollo. Los porcentajes pueden variar si se modifica el código o el alcance de instrumentación.
 
 ### Jest + React Testing Library
 
-Se desarrollaron **31 pruebas**, distribuidas en ocho suites.
+**31 pruebas aprobadas en 8 suites.** Se comprueban rutas, componentes, filtros por género, disponibilidad, usuarios, préstamos, estados de carga y error, y consultas GraphQL.
 
-Incluyen comprobaciones de:
-
-- Navegación y rutas.
-- Visualización de libros y portadas.
-- Filtrado de géneros con Redux.
-- Disponibilidad de ejemplares.
-- Visualización de usuarios.
-- Historial e indicadores de préstamos.
-- Estados de carga y error.
-- Estructura de las consultas GraphQL.
-
-Ejecutar:
+Para ejecutar las pruebas:
 
 ```bash
 npx jest --runInBand
 ```
 
-Para generar el reporte de cobertura:
+Para generar el informe de cobertura:
 
 ```bash
 npx jest --coverage --runInBand
 ```
 
-### Cobertura obtenida con Jest
-
-| Indicador | Cobertura |
+| Indicador | Cobertura obtenida |
 |---|---:|
-| Sentencias | 70,47 % |
-| Ramas | 83,00 % |
-| Funciones | 70,21 % |
-| Líneas | 72,00 % |
+| Sentencias | **70,47 %** |
+| Ramas | **83,00 %** |
+| Funciones | **70,21 %** |
+| Líneas | **72,00 %** |
 
-Resultados correspondientes a la ejecución de las 31 pruebas unitarias y de componentes.
+La cobertura unitaria supera el mínimo del **70 %** establecido para la EFT.
 
 ### Vitest + MSW
 
-Se desarrollaron **2 pruebas de integración** para verificar:
-
-- La respuesta REST del catálogo y su disponibilidad.
-- La respuesta GraphQL de usuarios, préstamos y libros.
-
-Ejecutar:
+**2 pruebas de integración aprobadas:** una comprueba la respuesta REST del catálogo y otra comprueba la respuesta GraphQL de usuarios y préstamos.
 
 ```bash
 npx vitest run --config vitest.config.js
@@ -212,50 +180,64 @@ npx vitest run --config vitest.config.js
 
 ### Cypress E2E
 
-Se desarrollaron **6 pruebas End-to-End** que comprueban:
+**6 pruebas aprobadas**, que verifican:
 
-1. Navegación desde Inicio hasta Catálogo.
-2. Filtrado por Fantasía y persistencia del filtro.
-3. Visualización de usuarios y sus libros prestados.
+1. Navegación desde Inicio hasta el Catálogo.
+2. Filtrado por Fantasía y conservación del filtro al navegar.
+3. Visualización de usuarios y libros prestados.
 4. Historial e indicadores de préstamos.
 5. Límite máximo de diez libros por género.
-6. Navegación responsive desde un dispositivo móvil.
+6. Navegación y filtrado desde un dispositivo móvil.
 
-Con el servidor de desarrollo iniciado:
+Para ejecutar Cypress sin medir cobertura, iniciar `npm run dev` en una terminal y, en otra, ejecutar:
 
 ```bash
 npx cypress run
 ```
 
-También se verificó la versión compilada, utilizando el servidor de vista previa:
+#### Medir la cobertura E2E con Istanbul (PowerShell / Windows)
 
-```bash
-npx cypress run --config baseUrl=http://localhost:4173
+**Terminal 1:** desde la carpeta del proyecto, iniciar Vite con instrumentación habilitada:
+
+```powershell
+$env:VITE_COVERAGE = 'true'
+npm run dev
 ```
 
-Las seis pruebas E2E finalizaron correctamente tanto en desarrollo como en producción local.
+**Terminal 2:** ejecutar las pruebas y consultar el reporte:
 
-**Nota:** las pruebas E2E aprobadas permiten verificar estos escenarios funcionales, pero no equivalen por sí solas a un porcentaje de cobertura de código.
+```powershell
+npx cypress run
+npx nyc report --reporter=text-summary
+```
 
-## Diseño responsive
+Se obtuvieron los siguientes resultados:
 
-La aplicación utiliza Tailwind CSS para ofrecer una interfaz adaptable a computadores y dispositivos móviles.
+| Indicador | Cobertura E2E obtenida |
+|---|---:|
+| Sentencias | **92,85 %** (78/84) |
+| Ramas | **84,50 %** (60/71) |
+| Funciones | **97,50 %** (39/40) |
+| Líneas | **95,00 %** (76/80) |
 
-Se emplea una identidad visual basada en tonos crema, verde bosque, oliva y terracota, buscando una experiencia de lectura clara y agradable.
+La cobertura E2E supera el mínimo del **50 %** exigido para la EFT.
 
-## Backend simulado
+**Alcance de la medición:** Istanbul instrumenta el código de la aplicación definido en `vite.config.js` y excluye pruebas y archivos `src/mocks/`. Por ello, las coberturas de Jest y Cypress son mediciones independientes y no deben sumarse ni compararse como si utilizaran exactamente el mismo conjunto de archivos.
 
-Los servicios se implementan mediante Mock Service Worker (MSW).
+La instrumentación E2E solo se habilita cuando se establece `VITE_COVERAGE=true`; no forma parte de la compilación pública habitual.
 
-- REST: consulta de libros y disponibilidad.
-- GraphQL: consulta de usuarios y sus préstamos.
+## Diseño y accesibilidad
 
-El backend utiliza datos simulados y está destinado a fines de demostración académica.
+La interfaz utiliza una paleta en tonos crema, verde bosque, oliva y terracota, con Tailwind CSS para adaptarse a computadores y dispositivos móviles. Las portadas tienen texto alternativo y se presenta una alternativa visual cuando una imagen externa no está disponible.
+
+## Publicación
+
+El repositorio incluye un flujo de GitHub Actions que compila el proyecto con la ruta base `/biblioteca_front/` y publica la aplicación en GitHub Pages.
+
+- **Sitio:** https://poblo-13.github.io/biblioteca_front/
+- **Código fuente:** https://github.com/poblo-13/biblioteca_front
 
 ## Autor
 
-**Pablo Pilar**
-
-Proyecto académico — Desarrollo Frontend II.
-
-Repositorio: https://github.com/poblo-13/biblioteca_front
+**Pablo Pilar**  
+Evaluación Final Transversal — Desarrollo Frontend II (PFY2202).
